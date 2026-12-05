@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Relógio Misto</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <section class="clock-card">
+
+            <!-- Cabeçalho -->
+            <header class="card-header">
+
+                <div class="brand">
+                    <div class="brand-icon">
+                        <span></span>
+                    </div>
+
+                    <div>
+                        <h1>Relógio Misto</h1>
+                        <p>Precisão em cada segundo</p>
+                    </div>
+                </div>
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    AO VIVO
+                </div>
+
+            </header>
+
+
+            <!-- Área principal -->
+            <div class="clock-content">
+
+                <!-- Relógio analógico -->
+                <section class="analog-panel">
+
+                    <div class="clock-frame">
+
+                        <svg
+                            id="analogClock"
+                            viewBox="0 0 400 400"
+                            role="img"
+                            aria-label="Relógio analógico com números e marcações de minutos"
+                        >
+
+                            <defs>
+
+                                <radialGradient
+                                    id="faceGradient"
+                                    cx="50%"
+                                    cy="40%"
+                                    r="70%"
+                                >
+                                    <stop offset="0%" stop-color="#1B3152"/>
+                                    <stop offset="100%" stop-color="#091426"/>
+                                </radialGradient>
+
+                                <linearGradient
+                                    id="goldGradient"
+                                    x1="0%"
+                                    y1="0%"
+                                    x2="100%"
+                                    y2="100%"
+                                >
+                                    <stop offset="0%" stop-color="#FFF0AC"/>
+                                    <stop offset="100%" stop-color="#D9A441"/>
+                                </linearGradient>
+
+                                <filter id="clockShadow">
+                                    <feGaussianBlur
+                                        stdDeviation="5"
+                                        result="blur"
+                                    />
+                                </filter>
+
+                            </defs>
+
+
+                            <!-- Sombra externa -->
+                            <circle
+                                cx="200"
+                                cy="200"
+                                r="190"
+                                fill="#000000"
+                                opacity="0.35"
+                                filter="url(#clockShadow)"
+                            />
+
+
+                            <!-- Aro externo -->
+                            <circle
+                                cx="200"
+                                cy="200"
+                                r="187"
+                                fill="none"
+                                stroke="url(#goldGradient)"
+                                stroke-width="4"
+                            />
+
+
+                            <!-- Aro interno -->
+                            <circle
+                                cx="200"
+                                cy="200"
+                                r="178"
+                                fill="url(#faceGradient)"
+                                stroke="#314B6D"
+                                stroke-width="2"
+                            />
+
+
+                            <!-- Marcações dos minutos -->
+                            <g id="minuteMarks"></g>
+
+
+                            <!-- Números de 1 até 12 -->
+                            <g id="hourNumbers"></g>
+
+
+                            <!-- Ponteiros -->
+                            <g id="clockHands">
+
+                                <!-- Ponteiro das horas -->
+                                <line
+                                    id="hourHand"
+                                    class="hour-hand"
+                                    x1="200"
+                                    y1="200"
+                                    x2="200"
+                                    y2="105"
+                                />
+
+
+                                <!-- Ponteiro dos minutos -->
+                                <line
+                                    id="minuteHand"
+                                    class="minute-hand"
+                                    x1="200"
+                                    y1="200"
+                                    x2="200"
+                                    y2="65"
+                                />
+
+
+                                <!-- Ponteiro dos segundos -->
+                                <line
+                                    id="secondHand"
+                                    class="second-hand"
+                                    x1="200"
+                                    y1="218"
+                                    x2="200"
+                                    y2="43"
+                                />
+
+                            </g>
+
+
+                            <!-- Centro dos ponteiros -->
+                            <circle
+                                cx="200"
+                                cy="200"
+                                r="12"
+                                fill="#F5C76B"
+                            />
+
+                            <circle
+                                cx="200"
+                                cy="200"
+                                r="5"
+                                fill="#172A43"
+                            />
+
+                        </svg>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- Relógio digital -->
+                <section class="digital-panel">
+
+                    <div class="digital-heading">
+                        <span class="heading-line"></span>
+                        HORÁRIO ATUAL
+                    </div>
+
+
+                    <div class="digital-time" id="digitalTime">
+                        00:00:00
+                    </div>
+
+
+                    <div class="digital-date" id="digitalDate">
+                        Carregando data...
+                    </div>
+
+
+                    <div class="digital-decoration">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+
+                    <!-- Informações adicionais -->
+                    <div class="information-box">
+
+                        <div class="information-item">
+                            <span class="info-label">
+                                FUSO HORÁRIO
+                            </span>
+
+                            <strong id="timeZone">
+                                --
+                            </strong>
+                        </div>
+
+
+                        <div class="information-item">
+                            <span class="info-label">
+                                FORMATO
+                            </span>
+
+                            <strong>
+                                24 HORAS
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Legenda -->
+                    <div class="clock-legend">
+
+                        <div class="legend-title">
+                            MARCAÇÕES DO RELÓGIO
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-mark minor"></span>
+                            Minutos
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-mark major"></span>
+                            Horas
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-mark hand"></span>
+                            Segundos
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Rodapé -->
+            <footer class="card-footer">
+
+                <span>
+                    RELÓGIO DIGITAL E ANALÓGICO
+                </span>
+
+                <span>
+                    Atualização automática
+                </span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

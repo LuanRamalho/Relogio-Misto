@@ -1,0 +1,680 @@
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #07111F;
+    --card: #101F34;
+    --card-light: #172B45;
+
+    --gold: #F5C76B;
+    --gold-light: #FFE6A3;
+
+    --blue: #45C7F4;
+    --white: #F5F7FB;
+    --muted: #8DA2BC;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(34, 108, 170, 0.23),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(115, 67, 190, 0.18),
+            transparent 35%
+        ),
+        var(--background);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: var(--white);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+
+/* =========================================
+   ÁREA PRINCIPAL
+========================================= */
+
+.page {
+    width: 100%;
+    max-width: 1100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock-card {
+    width: 100%;
+
+    background: linear-gradient(
+        145deg,
+        #142740,
+        #0C192B
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 26px;
+
+    padding: 32px;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 28px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand h1 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand p {
+    margin-top: 5px;
+
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* Ícone do cabeçalho */
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #F5C76B,
+        #C58C33
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 5px 20px rgba(245, 199, 107, 0.2);
+}
+
+.brand-icon span {
+    width: 19px;
+    height: 19px;
+
+    border: 3px solid #16263B;
+
+    border-radius: 50%;
+
+    position: relative;
+}
+
+.brand-icon span::before {
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+    height: 7px;
+
+    background: #16263B;
+
+    left: 6px;
+    top: 1px;
+}
+
+.brand-icon span::after {
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+    height: 2px;
+
+    background: #16263B;
+
+    left: 6px;
+    top: 7px;
+
+    transform: rotate(-35deg);
+    transform-origin: left center;
+}
+
+
+/* Indicador ao vivo */
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 15px;
+
+    background: rgba(46, 204, 135, 0.10);
+
+    border: 1px solid rgba(46, 204, 135, 0.25);
+
+    border-radius: 30px;
+
+    color: #62E6A6;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #42DF99;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px #42DF99;
+
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(0.8);
+    }
+}
+
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.clock-content {
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+
+    gap: 35px;
+
+    padding: 35px 10px;
+}
+
+
+/* =========================================
+   RELÓGIO ANALÓGICO
+========================================= */
+
+.analog-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+}
+
+.clock-frame {
+    width: 100%;
+    max-width: 430px;
+
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    filter: drop-shadow(
+        0 15px 25px rgba(0, 0, 0, 0.4)
+    );
+}
+
+.clock-frame svg {
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+}
+
+
+/* Marcações dos minutos */
+
+.tick {
+    stroke-linecap: round;
+}
+
+.tick-minute {
+    stroke: #7D91A9;
+    stroke-width: 2;
+    opacity: 0.75;
+}
+
+.tick-hour {
+    stroke: var(--gold-light);
+    stroke-width: 4;
+}
+
+
+/* Números de 1 a 12 */
+
+.hour-number {
+    fill: var(--white);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 22px;
+    font-weight: 600;
+
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+
+/* =========================================
+   PONTEIROS
+========================================= */
+
+.hour-hand {
+    stroke: #F9D98D;
+    stroke-width: 9;
+
+    stroke-linecap: round;
+}
+
+.minute-hand {
+    stroke: #FFFFFF;
+    stroke-width: 6;
+
+    stroke-linecap: round;
+}
+
+.second-hand {
+    stroke: #45C7F4;
+    stroke-width: 2.5;
+
+    stroke-linecap: round;
+}
+
+
+/* =========================================
+   RELÓGIO DIGITAL
+========================================= */
+
+.digital-panel {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 20px 10px;
+}
+
+.digital-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--gold);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 20px;
+}
+
+.heading-line {
+    width: 25px;
+    height: 2px;
+
+    background: var(--gold);
+}
+
+
+/* Horário digital */
+
+.digital-time {
+    font-size: clamp(42px, 6vw, 68px);
+
+    font-weight: 700;
+
+    letter-spacing: -3px;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
+    color: #FFFFFF;
+
+    text-shadow:
+        0 0 25px rgba(69, 199, 244, 0.15);
+}
+
+
+/* Data */
+
+.digital-date {
+    color: var(--muted);
+
+    font-size: 16px;
+
+    margin-top: 12px;
+
+    text-transform: capitalize;
+}
+
+
+/* Decoração */
+
+.digital-decoration {
+    display: flex;
+    gap: 6px;
+
+    margin: 25px 0;
+}
+
+.digital-decoration span {
+    display: block;
+
+    height: 4px;
+    width: 35px;
+
+    border-radius: 5px;
+
+    background: var(--blue);
+}
+
+.digital-decoration span:nth-child(2) {
+    width: 18px;
+    opacity: 0.6;
+}
+
+.digital-decoration span:nth-child(3) {
+    width: 8px;
+    opacity: 0.3;
+}
+
+
+/* =========================================
+   INFORMAÇÕES
+========================================= */
+
+.information-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin-bottom: 30px;
+}
+
+.information-item {
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 12px;
+
+    padding: 15px;
+}
+
+.info-label {
+    display: block;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    color: var(--muted);
+
+    margin-bottom: 9px;
+}
+
+.information-item strong {
+    font-size: 13px;
+
+    color: var(--gold-light);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   LEGENDA
+========================================= */
+
+.clock-legend {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.legend-title {
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 2px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #D5DEEA;
+
+    font-size: 12px;
+}
+
+.legend-mark {
+    display: inline-block;
+
+    width: 16px;
+    height: 4px;
+
+    border-radius: 5px;
+}
+
+.legend-mark.minor {
+    background: #7D91A9;
+    width: 12px;
+}
+
+.legend-mark.major {
+    background: var(--gold);
+    height: 5px;
+    width: 16px;
+}
+
+.legend-mark.hand {
+    background: var(--blue);
+    width: 20px;
+    height: 2px;
+}
+
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.card-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+
+    padding-top: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: #71869F;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.2px;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 850px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .clock-card {
+        padding: 25px;
+    }
+
+    .clock-content {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+    }
+
+    .clock-frame {
+        max-width: 390px;
+    }
+
+    .digital-panel {
+        align-items: center;
+        text-align: center;
+    }
+
+    .digital-decoration {
+        justify-content: center;
+    }
+
+    .information-box {
+        width: 100%;
+        max-width: 400px;
+        text-align: left;
+    }
+
+    .clock-legend {
+        align-items: flex-start;
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .clock-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .card-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .brand p {
+        font-size: 11px;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .live-status {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .clock-frame {
+        max-width: 330px;
+    }
+
+    .digital-time {
+        font-size: clamp(36px, 10vw, 48px);
+        letter-spacing: -2px;
+    }
+
+    .digital-date {
+        font-size: 13px;
+    }
+
+    .information-item {
+        padding: 12px;
+    }
+
+    .card-footer {
+        font-size: 8px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
